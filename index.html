@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA DE ESTUDIANTES</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-dark text-white">
+
+    <div class="container py-4">
+        <h1 class="text-center mb-4">
+            SISTEMA DE ESTUDIANTES 
+            <span class="badge text-bg-success rounded-pill fs-5">v1.0</span>
+        </h1>
+
+        <!-- Formulario de registro -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card text-bg-primary shadow-lg">
+                    <div class="card-header bg-gradient text-white">
+                        <h5> REGISTRAR ESTUDIANTE</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="txt_nombre" placeholder="Nombre">
+                            <label for="txt_nombre">Nombre del estudiante</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="number" class="form-control" id="txt_nota" min="0" max="10" placeholder="0">
+                            <label for="txt_nota">Nota (0-10)</label>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button id="btn_agregar" class="btn btn-success btn-lg"> AGREGAR ESTUDIANTE</button>
+                            <button id="btn_calcular" class="btn btn-warning btn-lg"> CALCULAR ESTADÍSTICAS</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="col-md-6">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="card text-bg-success shadow h-100">
+                            <div class="card-body text-center">
+                                <h5 id="total_estudiantes" class="text-white">0</h5>
+                                <small class="text-white-50">Total Estudiantes</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card text-bg-info shadow h-100">
+                            <div class="card-body text-center">
+                                <h5 id="promedio_general" class="text-white">0.0</h5>
+                                <small class="text-white-50">Promedio General</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card text-bg-warning shadow">
+                            <div class="card-body text-center">
+                                <h4 id="estado_curso" class="fw-bold">CALCULAR</h4>
+                                <small>Estado del Curso</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contadores por categoría -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-bg-success shadow-lg">
+                    <div class="card-body text-center">
+                        <h3 id="cont_aprobados" class="text-white mb-1">0</h3>
+                        <span class="badge text-bg-light"> APROBADOS</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-bg-warning shadow-lg">
+                    <div class="card-body text-center">
+                        <h3 id="cont_supletorio" class="text-dark mb-1">0</h3>
+                        <span class="badge text-bg-dark"> SUPLETORIO</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-bg-danger shadow-lg">
+                    <div class="card-body text-center">
+                        <h3 id="cont_reprobados" class="text-white mb-1">0</h3>
+                        <span class="badge text-bg-light"> REPROBADOS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de estudiantes -->
+        <div class="card shadow-lg">
+            <div class="card-header bg-dark text-white">
+                <h5> LISTADO DE ESTUDIANTES <span class="badge text-bg-secondary" id="badge_total">0</span></h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Nota</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla_estudiantes">
+                            <!-- Filas generadas dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button id="btn_limpiar" class="btn btn-danger"> LIMPIAR TODO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="./public/js/estudiantes.js"></script>
+</body>
+</html>
